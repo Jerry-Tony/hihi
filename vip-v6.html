@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VIP 尊榮包車一日遊・客戶滿意度調查表</title>
+  <style>
+    :root {
+      --ivory: #FAF8F4;
+      --forest: #1E3A2F;
+      --forest-light: #2C5243;
+      --gold: #C5A059;
+      --gold-dark: #9E7B36;
+      --gold-light: #F6EFE0;
+      --muted: #5F6F68;
+      --white: #FFFFFF;
+      --border-gold: rgba(197, 160, 89, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--ivory);
+      background-image: radial-gradient(rgba(197, 160, 89, 0.16) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--forest);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Heiti TC", "Noto Sans TC", sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 64px;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    button,
+    input[type="range"] {
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .gold-shimmer {
+      background: linear-gradient(90deg, #9E7B36 0%, #DFBE7B 50%, #9E7B36 100%);
+      background-size: 200% auto;
+      animation: shimmer 3.5s linear infinite;
+    }
+
+    @keyframes jellyBounce {
+      0% { transform: scale(0.92); opacity: 0.75; }
+      45% { transform: scale(1.04); opacity: 1; }
+      75% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+
+    .jelly-pop {
+      animation: jellyBounce 0.38s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .top-bar {
+      height: 6px;
+      width: 100%;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+
+    .container > * + * {
+      margin-top: 22px;
+    }
+
+    .boutique-card {
+      background: var(--white);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 12px 30px -10px rgba(30, 58, 47, 0.09);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .deco-circle-1 {
+      position: absolute;
+      right: -48px;
+      top: -48px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(246, 239, 224, 0.75);
+      pointer-events: none;
+    }
+
+    .deco-circle-2 {
+      position: absolute;
+      left: -56px;
+      bottom: -56px;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: rgba(30, 58, 47, 0.05);
+      pointer-events: none;
+    }
+
+    .vip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(158, 123, 54, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .main-title {
+      font-family: "Songti TC", "STSong", "Noto Serif TC", Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .subtitle-route {
+      font-size: 13px;
+      color: var(--gold-dark);
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .info-box {
+      background: var(--ivory);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border-gold);
+      position: relative;
+      z-index: 2;
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .info-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--white);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .text-input:focus,
+    .textarea-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
+      background: var(--white);
+    }
+
+    .guide-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(197, 160, 89, 0.22);
+      font-size: 14px;
+    }
+
+    .guide-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 14px;
+      border-radius: 8px;
+      background: var(--forest);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .section-header {
+      border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: "Songti TC", "STSong", "Noto Serif TC", Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title .num {
+      color: var(--gold);
+    }
+
+    .section-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Rating Item */
+    .rating-item {
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+      margin-bottom: 20px;
+    }
+
+    .rating-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .rating-q-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--forest);
+    }
+
+    .rating-q-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      margin-bottom: 12px;
+    }
+
+    .stars-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stars-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .star-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      border: 1px solid #E2E8F0;
+      background: var(--ivory);
+      color: #CBD5E1;
+      transition: transform 0.12s ease;
+    }
+
+    .star-btn.active {
+      background: var(--gold-light);
+      color: var(--gold);
+      border-color: rgba(197, 160, 89, 0.5);
+      box-shadow: 0 2px 5px rgba(197, 160, 89, 0.16);
+    }
+
+    .star-btn:active {
+      transform: scale(0.92);
+    }
+
+    .score-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--ivory);
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      white-space: nowrap;
+    }
+
+    .comment-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .comment-pill.mid {
+      background: #ECFDF5;
+      color: var(--forest);
+      border-color: #A7F3D0;
+    }
+
+    .comment-pill.low {
+      background: #FFF1F2;
+      color: #9F1239;
+      border-color: #FECDD3;
+    }
+
+    /* Perks Cards */
+    .perks-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .perk-card {
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid #E2E8F0;
+      background: rgba(250, 248, 244, 0.7);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .perk-card.selected {
+      background: rgba(246, 239, 224, 0.88);
+      border-color: var(--gold);
+      box-shadow: 0 3px 10px rgba(197, 160, 89, 0.14);
+    }
+
+    .check-box {
+      margin-top: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--white);
+      border: 1px solid #CBD5E1;
+      color: transparent;
+    }
+
+    .perk-card.selected .check-box {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--gold-light);
+    }
+
+    .perk-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--forest);
+      margin-bottom: 3px;
+    }
+
+    .perk-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Section 3 Form Blocks */
+    .form-block {
+      margin-bottom: 22px;
+    }
+
+    .form-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    .textarea-input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: rgba(250, 248, 244, 0.8);
+      padding: 12px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--forest);
+      line-height: 1.55;
+      outline: none;
+      resize: vertical;
+    }
+
+    .slider-card {
+      background: var(--ivory);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border-gold);
+    }
+
+    .slider-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .score-box {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      background: var(--white);
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+    }
+
+    .score-num {
+      font-family: "Songti TC", "STSong", "Noto Serif TC", Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    .score-unit {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      cursor: pointer;
+      margin: 8px 0;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      background: #E2D9C5;
+      height: 9px;
+      border-radius: 9999px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -7px;
+      background-color: var(--forest);
+      height: 23px;
+      width: 23px;
+      border-radius: 50%;
+      border: 3px solid #DFBE7B;
+      box-shadow: 0 3px 10px rgba(30, 58, 47, 0.28);
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .score-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      border: 1px solid var(--border-gold);
+    }
+
+    .score-badge.low {
+      background: #FFF1F2;
+      color: #9F1239;
+      border-color: #FECDD3;
+    }
+
+    /* Wishes */
+    .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .wish-pill {
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: rgba(250, 248, 244, 0.85);
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .wish-pill.selected {
+      background: var(--forest);
+      color: var(--white);
+      border-color: var(--forest);
+    }
+
+    .wish-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--white);
+      border: 1px solid #CBD5E1;
+      color: transparent;
+    }
+
+    .wish-pill.selected .wish-dot {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+    }
+
+    .other-wish-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .other-wish-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    /* Terms & Submit */
+    .terms-box {
+      border-radius: 16px;
+      background: var(--forest);
+      color: rgba(250, 248, 244, 0.96);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      padding: 16px 18px;
+      font-size: 12px;
+      line-height: 1.65;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(30, 58, 47, 0.16);
+    }
+
+    .terms-highlight {
+      font-weight: 700;
+      color: var(--gold-light);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-decoration-thickness: 2px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 16px;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(158, 123, 54, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Quick Look Hint Banner (Hidden when JS runs normally) */
+    .js-warning {
+      background: #FFFBEB;
+      border: 1px solid #F59E0B;
+      color: #92400E;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(30, 58, 47, 0.72);
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      overflow: hidden;
+      margin: auto;
+    }
+
+    .modal-top {
+      background: var(--forest);
+      color: var(--white);
+      padding: 20px 22px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .modal-kicker {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-family: "Songti TC", "STSong", "Noto Serif TC", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 4px;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+    }
+
+    .receipt-box {
+      position: relative;
+      background: var(--ivory);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border-gold);
+      margin-bottom: 16px;
+    }
+
+    @keyframes stampDrop {
+      0% { transform: scale(1.85) rotate(-18deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 0.9; }
+    }
+
+    .vip-stamp {
+      animation: stampDrop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+      user-select: none;
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      border: 2px solid rgba(185, 28, 28, 0.78);
+      color: rgba(185, 28, 28, 0.88);
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .receipt-pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--forest);
+      line-height: 1.6;
+      max-height: 260px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(158, 123, 54, 0.28);
+    }
+
+    .copy-btn.copied {
+      background: #047857;
+      animation: none;
+    }
+
+    .back-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid var(--border-gold);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar gold-shimmer"></div>
+
+  <main class="container">
+
+    <!-- Tip shown only if opened inside iOS Quick Look previewer where JS is blocked -->
+    <div id="quickLookTip" class="js-warning">
+      💡 <strong>iPhone 閱讀提示：</strong>若您目前在「檔案」或通訊軟體內建預覽器開啟，無法點擊星星與送出，請點右下角<strong>「分享」→「在 Safari 中打開」</strong>即可完整互動！
+    </div>
+
+    <!-- Header Section -->
+    <header class="boutique-card">
+      <div class="deco-circle-1"></div>
+      <div class="deco-circle-2"></div>
+
+      <div class="vip-badge gold-shimmer">
+        <span>✦ VIP EXCLUSIVE CONCIERGE ✦</span>
+      </div>
+
+      <h1 class="main-title">
+        VIP 尊榮包車一日遊<br />客戶滿意度調查表
+      </h1>
+
+      <p class="subtitle-route">
+        宜蘭山林瀑布 → 質感鰻魚宴 → 禪風漫步 → 北海岸追浪與鼻頭角夕陽
+      </p>
+
+      <div class="info-box">
+        <div class="info-row">
+          <label for="vipNameInput" class="info-label">
+            <span>👑</span> 貴賓姓名：
+          </label>
+          <input
+            id="vipNameInput"
+            type="text"
+            value="女王大人"
+            placeholder="限填：女王大人／最美貴賓"
+            class="text-input"
+          />
+        </div>
+
+        <div class="guide-row">
+          <span class="info-label">
+            <span>🛡️</span> 專屬導遊：
+          </span>
+          <span class="guide-pill">
+            老實人兼首席保鏢
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Static HTML Fallback + JS Interactive 6 Star Rating Items -->
+    <section class="boutique-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="num">一、</span> 行程與體驗滿意度
+        </h2>
+        <p class="section-desc">請點擊星星評分，每一顆星都攸關保鏢的年度考績與內心戲（笑）</p>
+      </div>
+
+      <div id="ratingsList">
+        <!-- Q1 -->
+        <div class="rating-item" data-index="0">
+          <div class="rating-q-title">1. 九寮溪負離子及瀑布溪流巡禮滿意度</div>
+          <div class="rating-q-sub">走起來是否輕鬆舒壓？</div>
+          <div class="stars-row">
+            <div class="stars-group">
+              <button type="button" class="star-btn active" data-star="1">★</button>
+              <button type="button" class="star-btn active" data-star="2">★</button>
+              <button type="button" class="star-btn active" data-star="3">★</button>
+              <button type="button" class="star-btn active" data-star="4">★</button>
+              <button type="button" class="star-btn active" data-star="5">★</button>
+            </div>
+            <span class="score-tag">⭐⭐⭐⭐⭐ 5 分</span>
+          </div>
+          <div class="comment-pill">
+            <span>💬</span>
+            <span class="comment-text">步道平緩好走、瀑布超壯觀，森林系大片堪比國家地理雜誌！</span>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="rating-item" data-index="1">
+          <div class="rating-q-title">2. 北后寺禪風、大湖放空滿意度</div>
+          <div class="rating-q-sub">日式禪風庭園與湖光山色，是否成功沉澱心靈？</div>
+          <div class="stars-row">
+            <div class="stars-group">
+              <button type="button" class="star-btn active" data-star="1">★</button>
+              <button type="button" class="star-btn active" data-star="2">★</button>
+              <button type="button" class="star-btn active" data-star="3">★</button>
+              <button type="button" class="star-btn active" data-star="4">★</button>
+              <button type="button" class="star-btn active" data-star="5">★</button>
+            </div>
+            <span class="score-tag">⭐⭐⭐⭐⭐ 5 分</span>
+          </div>
+          <div class="comment-pill">
+            <span>💬</span>
+            <span class="comment-text">日式禪風配上女王的仙氣，隨便一拍都像在京都拍觀光廣告！</span>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="rating-item" data-index="2">
+          <div class="rating-q-title">3. 美食與餐廳安排</div>
+          <div class="rating-q-sub">鰻魚飯的美味程度與免排隊預訂服務，是否符合女王胃口？</div>
+          <div class="stars-row">
+            <div class="stars-group">
+              <button type="button" class="star-btn active" data-star="1">★</button>
+              <button type="button" class="star-btn active" data-star="2">★</button>
+              <button type="button" class="star-btn active" data-star="3">★</button>
+              <button type="button" class="star-btn active" data-star="4">★</button>
+              <button type="button" class="star-btn active" data-star="5">★</button>
+            </div>
+            <span class="score-tag">⭐⭐⭐⭐⭐ 5 分</span>
+          </div>
+          <div class="comment-pill">
+            <span>💬</span>
+            <span class="comment-text">龍心大悅！看來這頓鰻魚宴成功收買了女王的胃，年終獎金有希望了！</span>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="rating-item" data-index="3">
+          <div class="rating-q-title">4. 浪漫氣氛與景色營造</div>
+          <div class="rating-q-sub">烏石港凸堤、北海岸聽浪到鼻頭角夕陽，風景與海風表現？</div>
+          <div class="stars-row">
+            <div class="stars-group">
+              <button type="button" class="star-btn active" data-star="1">★</button>
+              <button type="button" class="star-btn active" data-star="2">★</button>
+              <button type="button" class="star-btn active" data-star="3">★</button>
+              <button type="button" class="star-btn active" data-star="4">★</button>
+              <button type="button" class="star-btn active" data-star="5">★</button>
+            </div>
+            <span class="score-tag">⭐⭐⭐⭐⭐ 5 分</span>
+          </div>
+          <div class="comment-pill">
+            <span>💬</span>
+            <span class="comment-text">鼻頭角夕陽美到犯規，氣氛浪漫到連海鷗都在幫導遊鼓掌！</span>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="rating-item" data-index="4">
+          <div class="rating-q-title">5. 導遊專業與貼心度</div>
+          <div class="rating-q-sub">開車穩度、洗手間提醒、專業歌聲與情緒價值提供？</div>
+          <div class="stars-row">
+            <div class="stars-group">
+              <button type="button" class="star-btn active" data-star="1">★</button>
+              <button type="button" class="star-btn active" data-star="2">★</button>
+              <button type="button" class="star-btn active" data-star="3">★</button>
+              <button type="button" class="star-btn active" data-star="4">★</button>
+              <button type="button" class="star-btn active" data-star="5">★</button>
+            </div>
+            <span class="score-tag">⭐⭐⭐⭐⭐ 5 分</span>
+          </div>
+          <div class="comment-pill">
+            <span>💬</span>
+            <span class="comment-text">開車穩、深情電眼加上梁朝偉般的迷人嗓音、情緒價值給滿！這考績直接拿特優了吧（得意）！</span>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="rating-item" data-index="5">
+          <div class="rating-q-title">6. 專屬攝影師拍照技術</div>
+          <div class="rating-q-sub">今天幫您拍的美照，是否成功拍出大長腿與仙女氣質？</div>
+          <div class="stars-row">
+            <div class="stars-group">
+              <button type="button" class="star-btn active" data-star="1">★</button>
+              <button type="button" class="star-btn active" data-star="2">★</button>
+              <button type="button" class="star-btn active" data-star="3">★</button>
+              <button type="button" class="star-btn active" data-star="4">★</button>
+              <button type="button" class="star-btn active" data-star="5">★</button>
+            </div>
+            <span class="score-tag">⭐⭐⭐⭐⭐ 5 分</span>
+          </div>
+          <div class="comment-pill">
+            <span>💬</span>
+            <span class="comment-text">張張都是雜誌封面等級！其實不是導遊會拍，是模特兒天生麗質！</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: VIP Exclusive Perks -->
+    <section class="boutique-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="num">二、</span> VIP 貴賓專屬福利勾選
+        </h2>
+        <p class="section-desc">複選題，可全選！勾選今天最深得您心的隱藏版服務</p>
+      </div>
+
+      <div id="perksList" class="perks-grid">
+        <button type="button" class="perk-card selected" data-perk="0">
+          <div class="check-box">✓</div>
+          <div>
+            <div class="perk-title">【霸氣護駕服務】</div>
+            <div class="perk-desc">全程不用動腦、不用看導航，只要負責美美地享受風景。</div>
+          </div>
+        </button>
+
+        <button type="button" class="perk-card selected" data-perk="1">
+          <div class="check-box">✓</div>
+          <div>
+            <div class="perk-title">【專業歌聲服務】</div>
+            <div class="perk-desc">車內移動 KTV 獻唱，歌聲深情動人、撫慰心靈，娛樂效果滿分。</div>
+          </div>
+        </button>
+
+        <button type="button" class="perk-card selected" data-perk="2">
+          <div class="check-box">✓</div>
+          <div>
+            <div class="perk-title">【金牌攝影指導】</div>
+            <div class="perk-desc">總能精準捕捉最美光線與角度（雖然模特兒本身條件就好）。</div>
+          </div>
+        </button>
+
+        <button type="button" class="perk-card selected" data-perk="3">
+          <div class="check-box">✓</div>
+          <div>
+            <div class="perk-title">【專屬幽默陪聊】</div>
+            <div class="perk-desc">導遊講笑話逗樂貴賓，成功把上班的壓力全部清空。</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 3: Open Feedback & Future Wish List -->
+    <section class="boutique-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="num">三、</span> 貴賓建議與未來行程許願池
+        </h2>
+      </div>
+
+      <div class="form-block">
+        <label for="favMomentInput" class="field-label">
+          1. 今天的行程中，您最喜歡哪一個瞬間或景點？為什麼？
+        </label>
+        <textarea
+          id="favMomentInput"
+          rows="3"
+          placeholder="寫下讓女王大人印象最深刻的一刻..."
+          class="textarea-input"
+        ></textarea>
+      </div>
+
+      <div class="form-block">
+        <div class="slider-card">
+          <div class="slider-top">
+            <label for="totalScoreSlider" class="field-label" style="margin-bottom:0;">
+              2. 如果滿分是 100 分，您會給今天的「專屬導遊」打幾分？
+            </label>
+            <div class="score-box">
+              <span id="scoreValueDisplay" class="score-num">98</span>
+              <span class="score-unit">分</span>
+            </div>
+          </div>
+
+          <input
+            id="totalScoreSlider"
+            type="range"
+            min="0"
+            max="100"
+            value="98"
+          />
+
+          <div class="slider-labels">
+            <span>0 分</span>
+            <span>95 分（及格基準線）</span>
+            <span>100 分</span>
+          </div>
+
+          <div id="scoreCommentBadge" class="score-badge">
+            🎉 恭喜導遊考核通過！獲得女王大人高度肯定！
+          </div>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <label class="field-label">
+          3. 【下期行程許願池】下次想解鎖哪一種主題的 VIP 專屬行程？（可複選）
+        </label>
+        <div id="wishesList" class="wishes-list">
+          <button type="button" class="wish-pill selected" data-wish="0">
+            <span class="wish-dot">✓</span>
+            <span>美食老饕巡禮（米其林級隱藏版暴食計畫，吃到女王喊投降！）</span>
+          </button>
+          <button type="button" class="wish-pill" data-wish="1">
+            <span class="wish-dot">✓</span>
+            <span>秘境森林步道（大口狂吸十萬倍負離子，把上班鳥氣一秒歸零！）</span>
+          </button>
+          <button type="button" class="wish-pill" data-wish="2">
+            <span class="wish-dot">✓</span>
+            <span>九份360度山景+海景（山海雙重暴擊！神隱少女級魔幻夜景，美到手機記憶體直接拍爆！）</span>
+          </button>
+          <button type="button" class="wish-pill" data-wish="3">
+            <span class="wish-dot">✓</span>
+            <span>超秘境！壯闊瀑布（地圖找不到的仙境級白練飛瀑，水氣負離子直接開到最大！）</span>
+          </button>
+          <button type="button" class="wish-pill" data-wish="4">
+            <span class="wish-dot">✓</span>
+            <span>衝了！見晴古道我來了（CNN認證全球最美小徑！雲霧繚繞懸空吊橋，一秒穿越阿凡達魔幻森林！）</span>
+          </button>
+        </div>
+        <div class="other-wish-row">
+          <span class="other-wish-label">✨ 其他許願：</span>
+          <input
+            id="customWishInput"
+            type="text"
+            placeholder="想吃什麼好料或想去哪裡放風..."
+            class="text-input"
+            style="font-weight:500;"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Service Terms -->
+    <div class="terms-box">
+      <span style="font-size:18px;flex-shrink:0;">🔒</span>
+      <div>
+        <strong style="color:#C5A059;">服務條款聲明：</strong>
+        本問卷一經填寫送出，即代表貴賓認可本導遊之服務品質，並自動獲得<span class="terms-highlight">「終身 VIP 優先預約權」</span>（隨時想放風、想吃好料、想找人當垃圾桶，一通電話隨傳隨到）。
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div>
+      <button id="submitSurveyBtn" type="button" class="submit-btn gold-shimmer">
+        <span>✨ 完成評鑑並生成回傳報告</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Result Modal -->
+  <div id="receiptModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-top">
+        <button id="modalCloseX" type="button" aria-label="關閉視窗" class="modal-close">✕</button>
+        <div class="modal-kicker">VIP CONCIERGE RECEIPT</div>
+        <h3 class="modal-title">VIP 評鑑回執單已生成</h3>
+        <p class="modal-sub">請點擊下方按鈕一鍵複製，貼上回傳給專屬導遊即可</p>
+      </div>
+
+      <div class="modal-body">
+        <div class="receipt-box">
+          <div class="vip-stamp">終身 VIP 認證</div>
+          <pre id="receiptSummaryBox" class="receipt-pre"></pre>
+        </div>
+
+        <button id="copyReportBtn" type="button" class="copy-btn gold-shimmer">
+          📋 一鍵複製評鑑報告（貼上回傳給導遊）
+        </button>
+        <button id="returnEditBtn" type="button" class="back-btn">
+          ↩️ 返回修改
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Hide the Quick Look static warning automatically when JS is active (e.g. in Safari)
+    var quickLookTip = document.getElementById('quickLookTip');
+    if (quickLookTip) {
+      quickLookTip.style.display = 'none';
+    }
+
+    var surveyRatings = [
+      {
+        title: '九寮溪負離子及瀑布溪流巡禮滿意度',
+        score: 5,
+        comments: {
+          1: '警報！女王走累了？下次保鏢直接準備轎子（或背妳走）！',
+          2: '看來運動量稍微超標，下次改走五分鐘就到涼亭的路線！',
+          3: '中規中矩的健行！看在負離子的份上，勉強及格過關～',
+          4: '森林芬多精吸收完畢！距離滿分只差一顆星，保鏢繼續努力！',
+          5: '步道平緩好走、瀑布超壯觀，森林系大片堪比國家地理雜誌！',
+        },
+      },
+      {
+        title: '北后寺禪風、大湖放空滿意度',
+        score: 5,
+        comments: {
+          1: '心靈沒沉澱到反而想睡覺？導遊先去大佛前面壁思過三分鐘…',
+          2: '看來禪意還不夠深，下次改帶女王去精品百貨公司『血拚沉澱』！',
+          3: '平靜祥和的午後散步，剛好幫中午的鰻魚飯消化一下～',
+          4: '微風吹得很舒服對吧！氣質跟這片湖光山色一樣迷人～',
+          5: '日式禪風配上女王的仙氣，隨便一拍都像在京都拍觀光廣告！',
+        },
+      },
+      {
+        title: '美食與餐廳安排',
+        score: 5,
+        comments: {
+          1: '完了，沒餵飽女王是導遊最大的失職！連夜去重考丙級廚師證照…',
+          2: '口味還行但沒驚豔？下次直接帶妳去吃米其林三星賠罪！',
+          3: '免排隊先加一分，看來鰻魚表現及格，下次挑戰更厲害的隱藏版！',
+          4: '好吃到快把舌頭吞下去對吧！能讓挑嘴的女王點頭不容易啊～',
+          5: '龍心大悅！看來這頓鰻魚宴成功收買了女王的胃，年終獎金有希望了！',
+        },
+      },
+      {
+        title: '浪漫氣氛與景色營造',
+        score: 5,
+        comments: {
+          1: '海風把髮型吹亂了嗎？保鏢立刻立正站好幫女王擋風！',
+          2: '夕陽不夠給力？導遊馬上打電話給老天爺客訴！',
+          3: '聽海看浪很療癒，雖然夕陽有點害羞，但有美人在側風景就及格！',
+          4: '海天一色配上微醺夕陽，這氣氛是不是讓人很想多待一會兒？',
+          5: '鼻頭角夕陽美到犯規，氣氛浪漫到連海鷗都在幫導遊鼓掌！',
+        },
+      },
+      {
+        title: '導遊專業與貼心度',
+        score: 5,
+        comments: {
+          1: '慘了，這考績要被抓去當『風紀股長』記缺點了！跪求女王網開一面！',
+          2: '歌聲太深情嚇到妳了嗎？下次改放純音樂，保鏢閉嘴專心開車！',
+          3: '安全駕駛過關！看來還需要多練幾首拿手好歌來討女王歡心～',
+          4: '貼心度高標通過！距離『首席御用導遊』只差臨門一腳啦！',
+          5: '開車穩、深情電眼加上梁朝偉般的迷人嗓音、情緒價值給滿！這考績直接拿特優了吧（得意）！',
+        },
+      },
+      {
+        title: '專屬攝影師拍照技術',
+        score: 5,
+        comments: {
+          1: '拍成五五身了嗎？！保鏢原地銷毀手機，立刻報名攝影夜校！',
+          2: '光線沒抓好是導遊的錯，絕不可能是模特兒的問題！',
+          3: '構圖及格過關，還好女王本身底子好，怎麼拍都自帶濾鏡～',
+          4: '這角度有拍出大長腿吧！攝影師的便當今天可以加雞腿了嗎？',
+          5: '張張都是雜誌封面等級！其實不是導遊會拍，是模特兒天生麗質！',
+        },
+      },
+    ];
+
+    var vipPerks = [
+      { title: '【霸氣護駕服務】', selected: true },
+      { title: '【專業歌聲服務】', selected: true },
+      { title: '【金牌攝影指導】', selected: true },
+      { title: '【專屬幽默陪聊】', selected: true },
+    ];
+
+    var nextWishes = [
+      { label: '美食老饕巡禮（米其林級隱藏版暴食計畫，吃到女王喊投降！）', selected: true },
+      { label: '秘境森林步道（大口狂吸十萬倍負離子，把上班鳥氣一秒歸零！）', selected: false },
+      { label: '九份360度山景+海景（山海雙重暴擊！神隱少女級魔幻夜景，美到手機記憶體直接拍爆！）', selected: false },
+      { label: '超秘境！壯闊瀑布（地圖找不到的仙境級白練飛瀑，水氣負離子直接開到最大！）', selected: false },
+      { label: '衝了！見晴古道我來了（CNN認證全球最美小徑！雲霧繚繞懸空吊橋，一秒穿越阿凡達魔幻森林！）', selected: false },
+    ];
+
+    // Attach star click handlers directly to pre-rendered DOM elements
+    var ratingItems = document.querySelectorAll('.rating-item');
+    ratingItems.forEach(function (itemEl, idx) {
+      var starBtns = itemEl.querySelectorAll('.star-btn');
+      var scoreTag = itemEl.querySelector('.score-tag');
+      var commentPill = itemEl.querySelector('.comment-pill');
+      var commentText = itemEl.querySelector('.comment-text');
+
+      starBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var s = parseInt(btn.getAttribute('data-star'), 10);
+          surveyRatings[idx].score = s;
+
+          starBtns.forEach(function (b) {
+            var bStar = parseInt(b.getAttribute('data-star'), 10);
+            if (bStar <= s) {
+              b.classList.add('active');
+            } else {
+              b.classList.remove('active');
+            }
+          });
+
+          scoreTag.textContent = '⭐'.repeat(s) + ' ' + s + ' 分';
+          commentText.textContent = surveyRatings[idx].comments[s];
+
+          commentPill.classList.remove('mid', 'low', 'jelly-pop');
+          if (s === 3) {
+            commentPill.classList.add('mid');
+          } else if (s <= 2) {
+            commentPill.classList.add('low');
+          }
+          void commentPill.offsetWidth;
+          commentPill.classList.add('jelly-pop');
+        });
+      });
+    });
+
+    // Attach perk toggle handlers
+    var perkCards = document.querySelectorAll('.perk-card');
+    perkCards.forEach(function (card, idx) {
+      card.addEventListener('click', function () {
+        vipPerks[idx].selected = !vipPerks[idx].selected;
+        card.classList.toggle('selected', vipPerks[idx].selected);
+      });
+    });
+
+    // Attach wish toggle handlers
+    var wishPills = document.querySelectorAll('.wish-pill');
+    wishPills.forEach(function (pill, idx) {
+      pill.addEventListener('click', function () {
+        nextWishes[idx].selected = !nextWishes[idx].selected;
+        pill.classList.toggle('selected', nextWishes[idx].selected);
+      });
+    });
+
+    // Score Slider
+    var scoreSlider = document.getElementById('totalScoreSlider');
+    var scoreValueDisplay = document.getElementById('scoreValueDisplay');
+    var scoreCommentBadge = document.getElementById('scoreCommentBadge');
+
+    function updateScoreUI() {
+      var val = parseInt(scoreSlider.value, 10);
+      scoreValueDisplay.textContent = val;
+      if (val >= 95) {
+        scoreCommentBadge.classList.remove('low');
+        scoreCommentBadge.textContent = '🎉 恭喜導遊考核通過！獲得女王大人高度肯定！';
+      } else {
+        scoreCommentBadge.classList.add('low');
+        scoreCommentBadge.textContent = '⚠️ 警報！低於 95 分，導遊必須請喝咖啡賠罪！';
+      }
+    }
+
+    scoreSlider.addEventListener('input', updateScoreUI);
+
+    // Receipt Generation & Modal
+    var submitSurveyBtn = document.getElementById('submitSurveyBtn');
+    var receiptModal = document.getElementById('receiptModal');
+    var modalCloseX = document.getElementById('modalCloseX');
+    var returnEditBtn = document.getElementById('returnEditBtn');
+    var receiptSummaryBox = document.getElementById('receiptSummaryBox');
+    var copyReportBtn = document.getElementById('copyReportBtn');
+
+    function buildFormattedReceipt() {
+      var vipName = document.getElementById('vipNameInput').value.trim() || '女王大人';
+      var favMoment = document.getElementById('favMomentInput').value.trim() || '每個瞬間都很棒！（女王保留神祕感）';
+      var totalScore = parseInt(scoreSlider.value, 10);
+      var customWish = document.getElementById('customWishInput').value.trim();
+
+      var ratingLines = surveyRatings
+        .map(function (r) {
+          return '・' + r.title + '：' + '⭐'.repeat(r.score) + ' (' + r.score + '分)\n  └ 「' + r.comments[r.score] + '」';
+        })
+        .join('\n');
+
+      var selectedPerks = vipPerks.filter(function (p) { return p.selected; }).map(function (p) { return p.title; });
+      var perksText = selectedPerks.length > 0 ? selectedPerks.join('、') : '低調不說（全都很滿意）';
+
+      var selectedWishes = nextWishes.filter(function (w) { return w.selected; }).map(function (w) { return w.label; });
+      if (customWish) {
+        selectedWishes.push('其他許願：' + customWish);
+      }
+      var wishesText = selectedWishes.length > 0 ? selectedWishes.join('\n  - ') : '交給專屬導遊全權發落！';
+
+      var penaltyNote =
+        totalScore < 95
+          ? '（⚠️ 警報！低於 95 分，導遊必須請喝咖啡賠罪！）'
+          : '（🎉 考核高分通過！）';
+
+      return [
+        '【VIP 尊榮包車一日遊・客戶滿意度回執單】',
+        '━━━━━━━━━━━━━━━━━━━━',
+        '👑 貴賓姓名：' + vipName,
+        '🛡️ 專屬導遊：老實人兼首席保鏢',
+        '',
+        '【一、行程體驗評鑑與女王點評】',
+        ratingLines,
+        '',
+        '【二、最深得人心的 VIP 福利】',
+        '・' + perksText,
+        '',
+        '【三、女王回饋與許願池】',
+        '・最難忘瞬間：' + favMoment,
+        '・導遊總評分：' + totalScore + ' 分 ' + penaltyNote,
+        '・下期行程許願：\n  - ' + wishesText,
+        '━━━━━━━━━━━━━━━━━━━━',
+        '🏅 已獲得「終身 VIP 優先預約權」認證！',
+      ].join('\n');
+    }
+
+    function openModal() {
+      receiptSummaryBox.textContent = buildFormattedReceipt();
+      copyReportBtn.textContent = '📋 一鍵複製評鑑報告（貼上回傳給導遊）';
+      copyReportBtn.classList.remove('copied');
+      copyReportBtn.classList.add('gold-shimmer');
+      receiptModal.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+      receiptModal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    submitSurveyBtn.addEventListener('click', openModal);
+    modalCloseX.addEventListener('click', closeModal);
+    returnEditBtn.addEventListener('click', closeModal);
+
+    receiptModal.addEventListener('click', function (e) {
+      if (e.target === receiptModal) {
+        closeModal();
+      }
+    });
+
+    function fallbackCopyText(text) {
+      var tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'fixed';
+      tempInput.style.top = '0';
+      tempInput.style.left = '0';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.focus();
+      tempInput.select();
+      tempInput.setSelectionRange(0, text.length);
+
+      var copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (err) {
+        copied = false;
+      }
+      document.body.removeChild(tempInput);
+      return copied;
+    }
+
+    function setCopyButtonState(success) {
+      if (success) {
+        copyReportBtn.classList.remove('gold-shimmer');
+        copyReportBtn.classList.add('copied');
+        copyReportBtn.textContent = '✅ 已複製報告！快貼上回傳給導遊吧～';
+      } else {
+        copyReportBtn.textContent = '⚠️ 請長按上方回執單文字手動複製喔！';
+      }
+    }
+
+    copyReportBtn.addEventListener('click', function () {
+      var textToCopy = receiptSummaryBox.textContent || '';
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(textToCopy).then(
+          function () {
+            setCopyButtonState(true);
+          },
+          function () {
+            setCopyButtonState(fallbackCopyText(textToCopy));
+          }
+        );
+      } else {
+        setCopyButtonState(fallbackCopyText(textToCopy));
+      }
+    });
+  </script>
+</body>
+</html>
